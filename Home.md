@@ -1,4 +1,6 @@
-Please check the [fabalicious](https://github.com/stmh/fabalicious/) docs for more in depth information. To give a really short summary: fabalicous is fabric based wrapper for drush.
+(Needs work)
+
+To give a really short summary: fabalicous is fabric based wrapper for drush.
 
 _Simple command example_
 
