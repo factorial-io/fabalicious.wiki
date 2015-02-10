@@ -1,0 +1,60 @@
+### Initial server setup
+
+In short hproxy magic 
+@huber: needs work
+
+
+### Spin up some branch in an own docker image
+
+Open your fabfile.yaml and look for an existing environment similar to the one below. Copy it and change the 
+
+
+1. key ->   somebranch.clients.factorial.io: (from the example below)
+2. branch ->   develop (from the example below)
+3. port -> 2206 (from the example below)
+
+  somebranch.clients.factorial.io:
+    sshTunnel:
+      bridgeUser: USER
+      bridgeHost: clients.factorial.io
+      bridgePort: 22
+      destPort: 22
+      # not used port
+      localPort: 2206
+      strictHostKeyChecking: false
+    host: localhost
+    # not used port
+    port: 2206
+    # don't worry the docker images don't support SSH
+    user: root
+    password: root
+    # path to drupal's root folder
+    rootFolder: /var/www/public
+    gitRootFolder: /var/www
+    # path to the site's folder
+    siteFolder: /sites/default
+    filesFolder: /sites/default/files
+    backupFolder: /var/www/backups
+    useForDevelopment: true
+    # branch to pull
+    branch: develop
+    hasDrush: true
+    supportsInstalls: true
+
+
+Now check if the configuration get's listed:
+
+    $ fab list
+
+Install on remote machine:
+
+    $ fab config:somebranch.clients.factorial.io docker:create
+
+Wait at least 30 seconds after the command is run to let the docker image boot up. Install the database and a clean drupal install:
+
+    $ fab config:somebranch.clients.factorial.io install
+
+Copy live/ staging data to the new instance
+
+    $ fab config:somebranch.clients.factorial.io copyFrom:some-other-instance
+
