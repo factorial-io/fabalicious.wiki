@@ -56,7 +56,11 @@ Wait at least 30 seconds after the command is run to let the docker image boot u
 
     $ fab config:somebranch.clients.factorial.io install
 
-Copy live/ staging data to the new instance
+Copy the ssh keys of all project members to the new instance
+
+    $ fab config:somebranch.clients.factorial.io copySSHKeyToDocker
+
+Copy live / staging data to the new instance
 
     $ fab config:somebranch.clients.factorial.io copyFrom:some-other-instance
 
