@@ -42,6 +42,7 @@ Open your fabfile.yaml and look for an existing environment similar to the one b
     hasDrush: true
     supportsInstalls: true
 
+```
 
 Now check if the configuration get's listed:
 
