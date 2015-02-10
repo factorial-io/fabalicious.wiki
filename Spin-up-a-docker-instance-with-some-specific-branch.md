@@ -13,6 +13,7 @@ Open your fabfile.yaml and look for an existing environment similar to the one b
 2. branch ->   develop (from the example below)
 3. port -> 2206 (from the example below)
 
+```
   somebranch.clients.factorial.io:
     sshTunnel:
       bridgeUser: USER
