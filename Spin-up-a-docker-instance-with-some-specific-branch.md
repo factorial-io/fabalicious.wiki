@@ -1,17 +1,12 @@
-### Initial server setup
-
-In short hproxy magic 
-@huber: needs work
-
-
 ### Spin up some branch in an own docker image
 
-Open your fabfile.yaml and look for an existing environment similar to the one below. Copy it and change the 
+Let's say you want a client review a specific branch without merging it back to master / develop. Open your fabfile.yaml and look for an existing environment similar to the one below. Copy and paste it and change the following values:
 
 
 1. key ->   somebranch.clients.factorial.io: (from the example below)
 2. branch ->   develop (from the example below)
-3. port -> 2206 (from the example below)
+3. port -> 2206 (always + 1 to avoid port collisions)
+4. The complete docker part, name, host etc
 
 ```
   somebranch.clients.factorial.io:
@@ -41,6 +36,17 @@ Open your fabfile.yaml and look for an existing environment similar to the one b
     branch: develop
     hasDrush: true
     supportsInstalls: true
+    database:
+      name: yourdbname
+      user: root
+      pass: somepassword
+    docker:
+      name: docker_image_name
+      configuration: clients.factorial.io
+      folder: folder_name
+      vhost: clients.factorial.io
+      repository: ssh://git@github.com/yourrepo.git
+      tag: latest
 
 ```
 
