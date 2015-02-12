@@ -58,13 +58,14 @@ Install on remote machine:
 
     $ fab config:somebranch.clients.factorial.io docker:create
 
-Wait at least 30 seconds after the command is run to let the docker image boot up. Install the database and a clean drupal install:
-
-    $ fab config:somebranch.clients.factorial.io install
-
+Wait at least 30 seconds after the command is run to let the docker image boot up.
 Copy the ssh keys of all project members to the new instance
 
     $ fab config:somebranch.clients.factorial.io copySSHKeyToDocker
+
+Install the database and a clean drupal install:
+
+    $ fab config:somebranch.clients.factorial.io install
 
 Copy live / staging data to the new instance
 
